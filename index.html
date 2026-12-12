@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0866ff">
+<title>Conversation avec Lieantha</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="avatar">L</div>
+    <div class="person"><strong>Lieantha</strong><span>Historique de conversation</span></div>
+    <div class="header-actions"><button id="searchToggle" title="Rechercher">⌕</button><button id="infoToggle" title="Informations">ⓘ</button></div>
+  </header>
+  <section class="searchbar" id="searchbar" hidden>
+    <input id="searchInput" type="search" placeholder="Rechercher dans les messages…">
+    <span id="searchCount"></span><button id="clearSearch">✕</button>
+    <div id="searchResults"></div>
+  </section>
+  <main id="timeline" aria-live="polite">
+    <div class="intro"><div class="avatar big">L</div><h1>Lieantha</h1><p>Votre conversation privée</p><span id="period"></span></div>
+    <div id="messages"></div>
+    <div class="loadrow"><button id="loadOlder">Charger les messages précédents</button></div>
+    <div id="endMarker"></div>
+  </main>
+  <footer><span id="status">Chargement de la conversation…</span><span>Archive personnelle · Lecture seule</span></footer>
+</div>
+<aside id="infoPanel" hidden><button id="closeInfo">✕</button><h2>À propos de cette archive</h2><p>Conversation entre Laurent et Lieantha, reconstituée à partir de l’export fourni.</p><p id="stats"></p><p class="privacy">Cette page affiche les données localement. Si vous publiez le dossier sur GitHub Pages, les messages et médias inclus seront accessibles aux visiteurs du site. Ne publiez pas cette archive sans l’accord des personnes concernées.</p></aside>
+<script src="app.js"></script>
+</body></html>
