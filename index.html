@@ -13,8 +13,15 @@
   <header class="topbar">
     <div class="avatar">L</div>
     <div class="person"><strong>Lieantha</strong><span>Historique de conversation</span></div>
-    <div class="header-actions"><button id="searchToggle" title="Rechercher">⌕</button><button id="infoToggle" title="Informations">ⓘ</button></div>
+    <div class="header-actions"><button id="dateToggle" title="Rechercher par date">▦</button><button id="searchToggle" title="Rechercher">⌕</button><button id="infoToggle" title="Informations">ⓘ</button></div>
   </header>
+  <section class="searchbar datebar" id="datebar" hidden>
+    <label for="dateInput">Aller à une date :</label>
+    <input id="dateInput" type="date">
+    <button id="dateGo">Afficher</button>
+    <button id="dateReset">Retour à la conversation</button>
+    <span id="dateStatus"></span>
+  </section>
   <section class="searchbar" id="searchbar" hidden>
     <input id="searchInput" type="search" placeholder="Rechercher dans les messages…">
     <span id="searchCount"></span><button id="clearSearch">✕</button>

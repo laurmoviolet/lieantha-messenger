@@ -13,3 +13,31 @@ $('#clearSearch').onclick=()=>{$('#searchInput').value='';$('#searchResults').in
 let timer;$('#searchInput').addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(()=>{let q=$('#searchInput').value.trim().toLocaleLowerCase('fr');let res=[];if(q.length>=2){for(let i=all.length-1;i>=0&&res.length<80;i--){if((all[i].t||'').toLocaleLowerCase('fr').includes(q))res.push(i)}}$('#searchCount').textContent=q.length>=2?`${res.length} résultat(s) affiché(s)`:'';$('#searchResults').innerHTML=res.map(i=>`<div class="result" data-jump="${i}">${esc(all[i].t.slice(0,180)||'[Pièce jointe]')}<small>${all[i].s==='me'?'Laurent':'Lieantha'} · ${fmtDate(all[i].ts)} · ${fmtTime(all[i].ts)}</small></div>`).join('');document.querySelectorAll('[data-jump]').forEach(el=>el.onclick=()=>{jumpTo(+el.dataset.jump);$('#searchbar').hidden=true})},180)});
 $('#infoToggle').onclick=()=>$('#infoPanel').hidden=!$('#infoPanel').hidden;$('#closeInfo').onclick=()=>$('#infoPanel').hidden=true;
 fetch('messages.json').then(r=>{if(!r.ok)throw Error('Fichier messages.json introuvable');return r.json()}).then(d=>{all=d.messages.sort((a,b)=>a.ts-b.ts);renderInitial();$('#timeline').scrollTop=$('#timeline').scrollHeight}).catch(e=>{$('#status').textContent='Erreur : '+e.message});
+
+// Navigation directe vers une journée précise
+function localDateKey(ts){const d=new Date(ts);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
+function showDate(dateValue){
+  if(!dateValue||!all.length)return;
+  const indices=[];
+  for(let i=0;i<all.length;i++){if(localDateKey(all[i].ts)===dateValue)indices.push(i);}
+  if(!indices.length){$('#dateStatus').textContent='Aucun message à cette date.';return;}
+  const first=indices[0],last=indices[indices.length-1];
+  let html=`<div class="date-divider">${esc(fmtDate(all[first].ts))} · ${indices.length} message(s)</div>`;
+  for(let i=first;i<=last;i++)html+=messageHTML(all[i],i);
+  $('#messages').innerHTML=html;
+  $('#loadOlder').hidden=true;
+  $('#timeline').scrollTop=0;
+  $('#dateStatus').textContent=`${indices.length} message(s) trouvé(s)`;
+  $('#status').textContent=`${indices.length} message(s) · ${fmtDate(all[first].ts)}`;
+  $('#timeline').scrollTop=$('#timeline').scrollHeight;
+}
+$('#dateToggle').onclick=()=>{
+  $('#datebar').hidden=!$('#datebar').hidden;
+  if(!$('#datebar').hidden){
+    if(all.length){$('#dateInput').min=localDateKey(all[0].ts);$('#dateInput').max=localDateKey(all[all.length-1].ts);}
+    $('#dateInput').focus();
+  }
+};
+$('#dateGo').onclick=()=>showDate($('#dateInput').value);
+$('#dateInput').addEventListener('keydown',e=>{if(e.key==='Enter')showDate($('#dateInput').value)});
+$('#dateReset').onclick=()=>{ $('#datebar').hidden=true;renderInitial();$('#timeline').scrollTop=$('#timeline').scrollHeight; };
